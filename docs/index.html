@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نصّي | Nassi</title>
+<meta name="description" content="أداة مجانية لفحص النصوص الإنكليزية من علامات كتابة الذكاء الاصطناعي والنسخ من المصادر. تعمل في متصفحك فقط.">
+<meta name="theme-color" content="#1f5e46">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css?v=20261217b">
+<link rel="stylesheet" href="styles.css?v=20261217c">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-text">
+        <h1 data-i18n="brand">نصّي</h1>
+        <p data-i18n="tagline">افحص نصك من علامات الذكاء الاصطناعي والنسخ من المصادر.</p>
+      </div>
+      <button id="lang-btn" class="lang-btn" type="button">English</button>
+    </div>
+    <nav class="tabs" role="tablist" data-i18n-aria="sections" aria-label="الأقسام">
+      <button class="tab" role="tab" id="tab-signs" aria-controls="panel-signs" data-tab="signs" data-i18n="tabSigns">علامات الذكاء الاصطناعي</button>
+      <button class="tab" role="tab" id="tab-sources" aria-controls="panel-sources" data-tab="sources" data-i18n="tabSources">فحص النسخ</button>
+      <button class="tab" role="tab" id="tab-guide" aria-controls="panel-guide" data-tab="guide" data-i18n="tabGuide">إرشادات</button>
+      <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" data-tab="about" data-i18n="tabAbout">من نحن</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= علامات الذكاء الاصطناعي ================= -->
+  <section class="panel" id="panel-signs" role="tabpanel" aria-labelledby="tab-signs">
+    <h2 data-i18n="signsTitle">علامات كتابة الذكاء الاصطناعي</h2>
+    <p class="lede" data-i18n="signsLede">الصق نصاً إنكليزياً. تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي، واضغط على أي عبارة ملوّنة لتختار بديلاً لها.</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="yourText">نصّك</h3>
+          <span class="meta" id="wc-signs"></span>
+        </div>
+        <textarea id="signs-input" dir="auto" spellcheck="true" data-i18n-ph="pastePh" placeholder="الصق نصك الإنكليزي هنا…"></textarea>
+        <div class="actions">
+          <button id="fix-btn" class="btn" type="button" data-i18n="autoFix">إصلاح تلقائي آمن</button>
+          <button id="undo-btn" class="btn-quiet" type="button" data-i18n="undo" disabled>تراجع</button>
+          <button id="sample-btn" class="btn-quiet" type="button" data-i18n="sample">جرّب مثالاً</button>
+          <button id="clear-btn" class="btn-quiet" type="button" data-i18n="clear">مسح</button>
+        </div>
+        <p class="hint" data-i18n="fixHint">الإصلاح التلقائي يغيّر فقط ما هو آمن دائماً، مثل utilize إلى use، و serves as إلى is، وحذف جمل المحادثة المنسية. الباقي يتلوّن لتختاري له بديلاً.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="results">النتيجة</h3>
+          <button id="copy-btn" class="btn-quiet small" type="button" data-i18n="copy">نسخ النص</button>
+        </div>
+        <div class="score">
+          <div class="score-num"><span id="signs-total">0</span><small data-i18n="signsFound">علامة</small></div>
+          <div class="meter"><div id="signs-bar"></div></div>
+          <p id="signs-level" class="meta"></p>
+        </div>
+        <div class="chips" id="signs-chips"></div>
+        <div class="preview" id="signs-preview" dir="ltr"></div>
+        <p class="hint" data-i18n="clickHint">اضغطي على أي كلمة ملوّنة لتظهر شبكة البدائل.</p>
+      </div>
+    </div>
+
+    <div class="box changes-box">
+      <div class="box-head">
+        <h3 data-i18n="changesTitle">التغييرات</h3>
+        <div class="actions tight">
+          <button id="baseline-btn" class="btn-quiet small" type="button" data-i18n="setBaseline">اعتماد النص الحالي كأصل</button>
+          <button id="restore-btn" class="btn-quiet small" type="button" data-i18n="restore">استرجاع الأصل</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="st-changed">0</b><span data-i18n="stChanged">كلمة تغيّرت</span></div>
+        <div class="stat"><b id="st-removed">0</b><span data-i18n="stRemoved">كلمة حُذفت أو استُبدلت</span></div>
+        <div class="stat"><b id="st-added">0</b><span data-i18n="stAdded">كلمة جديدة</span></div>
+        <div class="stat"><b id="st-pct">0%</b><span data-i18n="stPct">من النص تغيّر</span></div>
+      </div>
+      <div class="preview diff" id="diff-preview" dir="ltr"></div>
+      <div class="legend">
+        <span><del class="rm">old</del> <span data-i18n="legRemoved">محذوف</span></span>
+        <span><ins class="add">new</ins> <span data-i18n="legAdded">جديد</span></span>
+      </div>
+      <table class="changes-table" id="changes-table" dir="ltr" hidden>
+        <thead><tr><th>#</th><th data-i18n="before">قبل</th><th></th><th data-i18n="after">بعد</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="box">
+      <h3 data-i18n="issueList">العلامات واحدة واحدة</h3>
+      <ol id="signs-list" class="issues"></ol>
+    </div>
+  </section>
+
+  <!-- ================= فحص النسخ ================= -->
+  <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <h2 data-i18n="sourcesTitle">فحص النسخ من المصادر</h2>
+    <p class="lede" data-i18n="sourcesLede">الصقي نصك والمصادر التي قرأتِ منها. تتلوّن كل عبارة منقولة حرفياً، بالعربية أو الإنكليزية، لتعيدي كتابتها أو تضعيها بين علامتي تنصيص مع ذكر المصدر.</p>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="yourText">نصّك</h3>
+          <span class="meta" id="wc-draft"></span>
+        </div>
+        <textarea id="draft-input" dir="auto" data-i18n-ph="draftPh" placeholder="الصقي بحثك أو فقرتك هنا…"></textarea>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="sourcesBox">المصادر</h3>
+          <button id="add-source-btn" class="btn-quiet small" type="button" data-i18n="addSource">+ مصدر</button>
+        </div>
+        <div id="sources-wrap"></div>
+        <label class="slider">
+          <span data-i18n="minWords">أقل عدد كلمات متتالية يُحسب نسخاً:</span>
+          <input type="range" id="n-range" min="4" max="12" value="6">
+          <strong id="n-val">6</strong>
+        </label>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head"><h3 data-i18n="results">النتيجة</h3></div>
+      <div class="score">
+        <div class="score-num"><span id="copy-pct">0%</span><small data-i18n="copiedLabel">منقول حرفياً</small></div>
+        <div class="meter"><div id="copy-bar"></div></div>
+        <p id="copy-msg" class="meta"></p>
+      </div>
+      <div class="chips" id="source-chips"></div>
+      <div class="preview" id="copy-preview" dir="auto"></div>
+      <ol id="copy-list" class="issues"></ol>
+    </div>
+  </section>
+
+  <!-- ================= إرشادات ================= -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <div class="prose" data-lang="ar">
+      <h2>كيف تقلّلين الاستلال بالطريقة الصحيحة</h2>
+      <ol>
+        <li><strong>نقلتِ كلاماً من مصدر؟</strong> إما أن تضعيه بين علامتي تنصيص وتذكري اسم الكاتب في الجملة نفسها، أو تعيدي كتابة الفكرة كاملة.</li>
+        <li><strong>إعادة الصياغة تعني كلمات جديدة وتركيب جملة جديداً.</strong> تبديل بعض الكلمات بمرادفاتها يبقى استلالاً.</li>
+        <li><strong>اذكري مصدر الفكرة دائماً،</strong> حتى لو كتبتِها بكلامك.</li>
+        <li><strong>المعلومات المعروفة للجميع</strong> لا تحتاج مصدراً، أما الأرقام والتفاصيل والتحليلات فتحتاج.</li>
+        <li><strong>اكتبي من ملاحظاتك لا من المصدر.</strong> اقرئي، أغلقي المصدر، ثم اشرحي الفكرة بكلامك.</li>
+      </ol>
+      <h2>كيف تصلحين علامات كتابة الذكاء الاصطناعي</h2>
+      <ul>
+        <li>استبدلي المديح العام مثل <span class="ltr">plays a pivotal role</span> بالمعلومة الحقيقية.</li>
+        <li>احذفي الإضافات التي تنتهي بـ <span class="ltr">-ing</span> وتضيف رأياً، مثل <span class="ltr">, highlighting its importance</span>.</li>
+        <li>استخدمي أفعالاً بسيطة: <span class="ltr">is, has, used, wrote</span>.</li>
+        <li>اذكري اسم صاحب الرأي بدل <span class="ltr">experts argue</span>.</li>
+        <li>احذفي جمل التلخيص مثل <span class="ltr">In conclusion</span> و <span class="ltr">Overall</span>.</li>
+        <li>نوّعي طول الجمل، وتكرار الكلمة نفسها لا بأس به.</li>
+      </ul>
+      <p class="note">لا توجد أداة، ومنها هذه الأداة، تستطيع إثبات من كتب النص، وبرامج كشف الذكاء الاصطناعي تخطئ. أفضل حماية هي أن تكتبي بأسلوبك وتذكري مصادرك.</p>
+    </div>
+    <div class="prose" data-lang="en" dir="ltr" hidden>
+      <h2>How to lower plagiarism the right way</h2>
+      <ol>
+        <li><strong>Copied words?</strong> Either put them in quotation marks and name the author in the sentence ("Smith argues that…"), or rewrite the idea completely.</li>
+        <li><strong>Rewriting means new words and a new sentence structure.</strong> Swapping a few synonyms is "close paraphrasing" and still counts as plagiarism.</li>
+        <li><strong>Always credit the idea,</strong> even after rewriting it.</li>
+        <li><strong>Common knowledge</strong> needs no citation. Specific facts, numbers and interpretations do.</li>
+        <li><strong>Write from your notes, not from the source.</strong> Read, close the source, then explain it in your own words.</li>
+      </ol>
+      <h2>How to fix AI-writing signs</h2>
+      <ul>
+        <li>Replace vague praise ("plays a pivotal role", "a testament to") with the actual fact.</li>
+        <li>Delete "-ing" tails that add opinion: ", highlighting its importance".</li>
+        <li>Use plain verbs: is, has, used, wrote, moved.</li>
+        <li>Name who said something instead of "experts argue".</li>
+        <li>Drop summary lines: "In conclusion", "Overall".</li>
+        <li>Vary sentence length. Repeating a word is fine.</li>
+      </ul>
+      <p class="note">No tool, including this one, can prove who wrote a text, and AI detectors make mistakes. The best protection is writing in your own voice and citing your sources.</p>
+    </div>
+  </section>
+
+  <!-- ================= من نحن ================= -->
+  <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div id="about"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="privacy">🔒 كل شيء يعمل داخل متصفحك، ولا يُرفع أي نص إلى أي خادم.</p>
+  <p data-i18n="credits">قوائم العلامات مأخوذة من صفحتي ويكيبيديا «Signs of AI writing» و «Plagiarism» (رخصة CC BY-SA 4.0).</p>
+</footer>
+
+<div id="picker" class="picker" role="dialog" hidden>
+  <div class="picker-head">
+    <span class="picker-word" id="picker-word" dir="ltr"></span>
+    <button class="picker-close" id="picker-close" type="button" aria-label="close">×</button>
+  </div>
+  <p class="picker-tip" id="picker-tip"></p>
+  <div class="picker-grid" id="picker-grid" dir="ltr"></div>
+  <form class="picker-custom" id="picker-custom">
+    <input type="text" id="picker-input" dir="ltr" data-i18n-ph="ownWord" placeholder="أو اكتبي بديلك…">
+    <button class="btn small" type="submit" data-i18n="apply">تطبيق</button>
+  </form>
+  <button class="picker-keep" id="picker-keep" type="button" data-i18n="keep">إبقاؤها كما هي</button>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="developer.js?v=20261217a"></script>
+<script src="words.js?v=20261217c"></script>
+<script src="engine.js?v=20261217c"></script>
+<script src="app.js?v=20261217c"></script>
+</body>
+</html>
