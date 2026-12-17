@@ -148,7 +148,6 @@
   // ------------------------------------------------------------------ in-browser model (WebLLM)
   var WEBLLM = 'https://esm.run/@mlc-ai/web-llm@0.2.89';
   var LOCAL_MODELS = {
-    best: { f16: 'Qwen3.5-2B-q4f16_1-MLC', f32: 'Qwen3.5-2B-q4f32_1-MLC', sizeMB: 1400 },
     light: { f16: 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC', f32: 'Qwen2.5-1.5B-Instruct-q4f32_1-MLC', sizeMB: 950 }
   };
   var local = { engine: null, modelId: '', loading: null, lib: null };
@@ -164,7 +163,7 @@
     if (!local.lib) local.lib = import(WEBLLM);
     return local.lib;
   }
-  function localModelId(size, f16) { var m = LOCAL_MODELS[size] || LOCAL_MODELS.best; return f16 ? m.f16 : m.f32; }
+  function localModelId(size, f16) { var m = LOCAL_MODELS[size] || LOCAL_MODELS.light; return f16 ? m.f16 : m.f32; }
 
   /** Download (first time) and start the in-browser model. onProgress({progress:0..1, text}) */
   function loadLocal(size, onProgress) {

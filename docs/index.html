@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f5e46">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css?v=20261217b">
-<link rel="stylesheet" href="styles.css?v=20261217n">
+<link rel="stylesheet" href="styles.css?v=20261217o">
 </head>
 <body>
 <header class="masthead">
@@ -111,7 +111,7 @@
       <div class="engine-choices">
         <label class="engine-choice">
           <input type="radio" name="rw-engine" value="local" checked>
-          <span><b data-i18n="engLocal">داخل المتصفح</b><small data-i18n="engLocalSub">مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يحتاج كومبيوتر ومتصفح Chrome أو Edge.</small></span>
+          <span><b data-i18n="engLocal">داخل المتصفح</b><small data-i18n="engLocalSub">مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يشتغل على كومبيوتر عادي بمتصفح Chrome أو Edge.</small></span>
         </label>
         <label class="engine-choice">
           <input type="radio" name="rw-engine" value="gemini">
@@ -125,11 +125,7 @@
         <h3 data-i18n="localTitle">النموذج داخل المتصفح</h3>
         <span class="key-state" id="local-state"></span>
       </div>
-      <div class="options">
-        <span class="opt-label" data-i18n="localSize">النموذج:</span>
-        <label><input type="radio" name="local-size" value="best" checked> <span data-i18n="sizeBest">الأدق (حوالي 1.4 GB)</span></label>
-        <label><input type="radio" name="local-size" value="light"> <span data-i18n="sizeLight">الأخف (حوالي 1 GB)</span></label>
-      </div>
+      <p class="meta" data-i18n="localModelInfo">نموذج خفيف (حوالي 1 GB) يشتغل على أغلب الكومبيوترات العادية.</p>
       <div class="local-progress" id="local-progress" hidden>
         <div class="meter"><div id="local-bar"></div></div>
         <p class="meta" id="local-text"></p>
@@ -324,9 +320,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="developer.js?v=20261217a"></script>
-<script src="words.js?v=20261217n"></script>
-<script src="engine.js?v=20261217n"></script>
-<script src="ai.js?v=20261217n"></script>
-<script src="app.js?v=20261217n"></script>
+<script src="words.js?v=20261217o"></script>
+<script src="engine.js?v=20261217o"></script>
+<script src="ai.js?v=20261217o"></script>
+<script src="app.js?v=20261217o"></script>
 </body>
 </html>

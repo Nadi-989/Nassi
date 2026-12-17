@@ -21,9 +21,9 @@
       tabSigns: 'علامات الذكاء الاصطناعي', tabSources: 'فحص النسخ', tabGuide: 'إرشادات', tabAbout: 'من نحن',
       signsTitle: 'علامات كتابة الذكاء الاصطناعي',
       signsLede: 'الصقي نصاً إنكليزياً. تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي، واضغطي على أي عبارة ملوّنة لتختاري بديلاً لها.',
-      engTitle: 'طريقة إعادة الصياغة', engLocal: 'داخل المتصفح', engLocalSub: 'مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يحتاج كومبيوتر ومتصفح Chrome أو Edge.',
+      engTitle: 'طريقة إعادة الصياغة', engLocal: 'داخل المتصفح', engLocalSub: 'مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يشتغل على كومبيوتر عادي بمتصفح Chrome أو Edge.',
       engGemini: 'Gemini من Google', engGeminiSub: 'أدق خصوصاً للعربي، ويعمل على الموبايل. يحتاج مفتاحاً مجانياً.',
-      localTitle: 'النموذج داخل المتصفح', localSize: 'النموذج:', sizeBest: 'الأدق (حوالي 1.4 GB)', sizeLight: 'الأخف (حوالي 1 GB)',
+      localTitle: 'النموذج داخل المتصفح', localModelInfo: 'نموذج خفيف (حوالي 1 GB) يشتغل على أغلب الكومبيوترات العادية.',
       localLoad: 'تحميل النموذج وتشغيله', localLoadCached: 'تشغيل النموذج', localDelete: 'حذف النموذج من الجهاز',
       localHint: 'التحميل مرة واحدة فقط، وبعدها يبقى النموذج محفوظاً في المتصفح ويشتغل حتى بدون إنترنت. يفضّل أن تكوني على Wi-Fi.',
       localReady: '✓ جاهز', localNotLoaded: 'غير محمّل', localCached: 'محفوظ على الجهاز', localLoading: 'جارٍ التحميل… {p}%',
@@ -90,9 +90,9 @@
       tabSigns: 'AI-writing signs', tabSources: 'Copied-text check', tabGuide: 'Guide', tabAbout: 'About',
       signsTitle: 'AI-writing signs',
       signsLede: 'Paste English text. Phrases typical of AI writing get highlighted; click any highlighted phrase to pick a replacement.',
-      engTitle: 'Paraphrasing engine', engLocal: 'In your browser', engLocalSub: 'Completely free, no key or account, and your text never leaves your device. Needs a computer with Chrome or Edge.',
+      engTitle: 'Paraphrasing engine', engLocal: 'In your browser', engLocalSub: 'Completely free, no key or account, and your text never leaves your device. Runs on an ordinary computer with Chrome or Edge.',
       engGemini: 'Gemini by Google', engGeminiSub: 'More accurate, especially for Arabic, and works on phones. Needs a free key.',
-      localTitle: 'In-browser model', localSize: 'Model:', sizeBest: 'Most accurate (about 1.4 GB)', sizeLight: 'Lighter (about 1 GB)',
+      localTitle: 'In-browser model', localModelInfo: 'A light model (about 1 GB) that runs on most ordinary computers.',
       localLoad: 'Download and start the model', localLoadCached: 'Start the model', localDelete: 'Delete model from this device',
       localHint: 'Downloaded once only; it then stays in your browser and works even offline. Wi-Fi recommended.',
       localReady: '✓ Ready', localNotLoaded: 'Not loaded', localCached: 'Saved on this device', localLoading: 'Downloading… {p}%',
@@ -554,7 +554,7 @@
   }
 
   function engine() { return (($('input[name="rw-engine"]:checked') || {}).value) || 'local'; }
-  function localSize() { return (($('input[name="local-size"]:checked') || {}).value) || 'best'; }
+  function localSize() { return 'light'; }
   var localStatus = { state: '', cached: false, gpu: null, pct: 0 };
 
   function renderEngine() {
@@ -582,10 +582,8 @@
     });
   }
   $$('input[name="rw-engine"]').forEach(function (r) { r.addEventListener('change', function () { try { localStorage.setItem('nassi.engine', engine()); } catch (e) { /* ignore */ } renderEngine(); }); });
-  $$('input[name="local-size"]').forEach(function (r) { r.addEventListener('change', function () { localStatus.state = ''; refreshLocal(); }); });
   try {
     var savedEng = localStorage.getItem('nassi.engine'); if (savedEng) { var re = $('input[name="rw-engine"][value="' + savedEng + '"]'); if (re) re.checked = true; }
-    var savedSize = localStorage.getItem('nassi.localModel'); if (savedSize) { var rs = $('input[name="local-size"][value="' + savedSize + '"]'); if (rs) rs.checked = true; }
   } catch (e) { /* ignore */ }
 
   function startLocal() {

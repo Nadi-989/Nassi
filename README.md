@@ -10,7 +10,7 @@ A free tool that helps researchers and students write original text. It finds AI
 
 - **علامات الذكاء الاصطناعي:** تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي حسب نوعها، مثل الكلمات المكررة (crucial و pivotal و showcase)، و serves as بدل is، وتركيب not only... but also، وجمل التلخيص، وبقايا المحادثة مثل I hope this helps.
 - **شبكة البدائل:** اضغطي على أي عبارة ملوّنة فتظهر شبكة كلمات بديلة قريبة بالمعنى. اختاري واحدة، أو احذفي العبارة، أو اكتبي بديلك، أو أبقيها.
-- **إعادة الصياغة بالذكاء الاصطناعي:** طريقتان: (1) **داخل المتصفح** بنموذج Qwen3.5 عبر WebLLM، مجاني بالكامل بدون مفتاح ولا حساب، والنص لا يخرج من الجهاز (يُحمّل مرة واحدة، ويحتاج كومبيوتر ومتصفحاً يدعم WebGPU مثل Chrome أو Edge). (2) **Gemini من Google** بمفتاح مجاني. تعيد صياغة النص العربي أو الإنكليزي بثلاث درجات (خفيفة ومتوسطة وقوية)، مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر. يعرض نسبة التشابه الحرفي مع الأصل والتغييرات بالأحمر. مفتاح Gemini يُحفظ في متصفح المستخدم فقط.
+- **إعادة الصياغة بالذكاء الاصطناعي:** طريقتان: (1) **داخل المتصفح** بنموذج Qwen2.5 الخفيف عبر WebLLM، مجاني بالكامل بدون مفتاح ولا حساب، والنص لا يخرج من الجهاز (يُحمّل مرة واحدة، ويحتاج كومبيوتر ومتصفحاً يدعم WebGPU مثل Chrome أو Edge). (2) **Gemini من Google** بمفتاح مجاني. تعيد صياغة النص العربي أو الإنكليزي بثلاث درجات (خفيفة ومتوسطة وقوية)، مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر. يعرض نسبة التشابه الحرفي مع الأصل والتغييرات بالأحمر. مفتاح Gemini يُحفظ في متصفح المستخدم فقط.
 - **تنظيف كامل:** زر واحد يبدّل كل العبارات الملوّنة ببدائلها ويحذف الحشو، ويطلع نصاً نظيفاً، مع عرض كل تعديل بالأحمر.
 - **إصلاح تلقائي آمن:** يغيّر فقط ما هو آمن دائماً، مثل utilize إلى use و in order to إلى to.
 - **التغييرات بالأحمر:** يظهر كل تعديل باللون الأحمر، مع عدد الكلمات التي تغيّرت ونسبتها، وجدول «قبل ← بعد».
@@ -22,7 +22,7 @@ A free tool that helps researchers and students write original text. It finds AI
 
 - **AI-writing signs** highlighted by type, based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 - **Alternatives grid:** click any highlighted phrase to pick a replacement, delete it, type your own, or keep it.
-- **AI paraphrasing** (Arabic or English), either fully in the browser with Qwen3.5 via WebLLM (free, no key, text never leaves the device; one-time download, needs WebGPU) or with Google's Gemini (free key), three strengths, keeping meaning, numbers, terms and citations; shows word-for-word similarity to the original and the changes in red. The Gemini key is stored only in the user's browser.
+- **AI paraphrasing** (Arabic or English), either fully in the browser with the light Qwen2.5 model via WebLLM (free, no key, text never leaves the device; one-time download, needs WebGPU) or with Google's Gemini (free key), three strengths, keeping meaning, numbers, terms and citations; shows word-for-word similarity to the original and the changes in red. The Gemini key is stored only in the user's browser.
 - **Clean everything:** one click replaces every highlighted phrase and removes filler, with every edit shown in red.
 - **Safe auto-fix** for changes that are always safe.
 - **Changes in red:** word-level diff against the original, with counts, percentage and a before → after table.
