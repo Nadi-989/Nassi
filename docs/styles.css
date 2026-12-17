@@ -266,3 +266,14 @@ mark.flash { animation: flash 1.2s ease; }
 .opt-label { color: var(--ink-soft); font-weight: 600; }
 #rw-output { background: var(--surface); }
 .btn.loading { opacity: .7; cursor: progress; }
+
+.engine-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .engine-choices { grid-template-columns: 1fr; } }
+.engine-choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-m); padding: 12px; cursor: pointer; background: var(--paper); }
+.engine-choice:has(input:checked) { border-color: var(--lapis); background: #eaf3ee; box-shadow: 0 0 0 1px var(--lapis) inset; }
+.engine-choice input { margin-top: 5px; accent-color: var(--lapis); }
+.engine-choice b { display: block; }
+.engine-choice small { display: block; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.5; margin-top: 2px; }
+.local-progress { margin-top: 12px; }
+.local-progress .meter div { background: var(--lapis); transition: width .2s linear; }
+.engine-box, .local-box { margin-bottom: 16px; }

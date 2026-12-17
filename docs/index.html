@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f5e46">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css?v=20261217b">
-<link rel="stylesheet" href="styles.css?v=20261217l">
+<link rel="stylesheet" href="styles.css?v=20261217n">
 </head>
 <body>
 <header class="masthead">
@@ -105,6 +105,41 @@
   <section class="panel" id="panel-rewrite" role="tabpanel" aria-labelledby="tab-rewrite" hidden>
     <h2 data-i18n="rwTitle">إعادة الصياغة بالذكاء الاصطناعي</h2>
     <p class="lede" data-i18n="rwLede">الصقي نصك بالعربية أو الإنكليزية، فيعيد الذكاء الاصطناعي صياغته بكلمات وتراكيب جديدة مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر.</p>
+
+    <div class="box engine-box">
+      <div class="box-head"><h3 data-i18n="engTitle">طريقة إعادة الصياغة</h3></div>
+      <div class="engine-choices">
+        <label class="engine-choice">
+          <input type="radio" name="rw-engine" value="local" checked>
+          <span><b data-i18n="engLocal">داخل المتصفح</b><small data-i18n="engLocalSub">مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يحتاج كومبيوتر ومتصفح Chrome أو Edge.</small></span>
+        </label>
+        <label class="engine-choice">
+          <input type="radio" name="rw-engine" value="gemini">
+          <span><b data-i18n="engGemini">Gemini من Google</b><small data-i18n="engGeminiSub">أدق خصوصاً للعربي، ويعمل على الموبايل. يحتاج مفتاحاً مجانياً.</small></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="box local-box" id="local-box">
+      <div class="box-head">
+        <h3 data-i18n="localTitle">النموذج داخل المتصفح</h3>
+        <span class="key-state" id="local-state"></span>
+      </div>
+      <div class="options">
+        <span class="opt-label" data-i18n="localSize">النموذج:</span>
+        <label><input type="radio" name="local-size" value="best" checked> <span data-i18n="sizeBest">الأدق (حوالي 1.4 GB)</span></label>
+        <label><input type="radio" name="local-size" value="light"> <span data-i18n="sizeLight">الأخف (حوالي 1 GB)</span></label>
+      </div>
+      <div class="local-progress" id="local-progress" hidden>
+        <div class="meter"><div id="local-bar"></div></div>
+        <p class="meta" id="local-text"></p>
+      </div>
+      <div class="actions">
+        <button id="local-load" class="btn" type="button" data-i18n="localLoad">تحميل النموذج وتشغيله</button>
+        <button id="local-delete" class="btn-quiet small" type="button" data-i18n="localDelete" hidden>حذف النموذج من الجهاز</button>
+      </div>
+      <p class="hint" data-i18n="localHint">التحميل مرة واحدة فقط، وبعدها يبقى النموذج محفوظاً في المتصفح ويشتغل حتى بدون إنترنت. يفضّل أن تكوني على Wi-Fi.</p>
+    </div>
 
     <div class="box key-box" id="key-box">
       <div class="box-head">
@@ -269,7 +304,7 @@
 </main>
 
 <footer class="site-footer">
-  <p data-i18n="privacy">🔒 الفحص كله يعمل داخل متصفحك. فقط «إعادة الصياغة» ترسل النص إلى Google بمفتاحك الخاص.</p>
+  <p data-i18n="privacy">🔒 كل شيء يعمل داخل متصفحك. فقط إعادة الصياغة بـ Gemini ترسل النص إلى Google بمفتاحك الخاص.</p>
   <p data-i18n="credits">قوائم العلامات مأخوذة من صفحتي ويكيبيديا «Signs of AI writing» و «Plagiarism» (رخصة CC BY-SA 4.0).</p>
 </footer>
 
@@ -289,9 +324,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="developer.js?v=20261217a"></script>
-<script src="words.js?v=20261217l"></script>
-<script src="engine.js?v=20261217l"></script>
-<script src="ai.js?v=20261217l"></script>
-<script src="app.js?v=20261217l"></script>
+<script src="words.js?v=20261217n"></script>
+<script src="engine.js?v=20261217n"></script>
+<script src="ai.js?v=20261217n"></script>
+<script src="app.js?v=20261217n"></script>
 </body>
 </html>

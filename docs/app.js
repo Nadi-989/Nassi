@@ -21,6 +21,15 @@
       tabSigns: 'علامات الذكاء الاصطناعي', tabSources: 'فحص النسخ', tabGuide: 'إرشادات', tabAbout: 'من نحن',
       signsTitle: 'علامات كتابة الذكاء الاصطناعي',
       signsLede: 'الصقي نصاً إنكليزياً. تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي، واضغطي على أي عبارة ملوّنة لتختاري بديلاً لها.',
+      engTitle: 'طريقة إعادة الصياغة', engLocal: 'داخل المتصفح', engLocalSub: 'مجاني بالكامل، بدون مفتاح ولا حساب، والنص لا يخرج من جهازك. يحتاج كومبيوتر ومتصفح Chrome أو Edge.',
+      engGemini: 'Gemini من Google', engGeminiSub: 'أدق خصوصاً للعربي، ويعمل على الموبايل. يحتاج مفتاحاً مجانياً.',
+      localTitle: 'النموذج داخل المتصفح', localSize: 'النموذج:', sizeBest: 'الأدق (حوالي 1.4 GB)', sizeLight: 'الأخف (حوالي 1 GB)',
+      localLoad: 'تحميل النموذج وتشغيله', localLoadCached: 'تشغيل النموذج', localDelete: 'حذف النموذج من الجهاز',
+      localHint: 'التحميل مرة واحدة فقط، وبعدها يبقى النموذج محفوظاً في المتصفح ويشتغل حتى بدون إنترنت. يفضّل أن تكوني على Wi-Fi.',
+      localReady: '✓ جاهز', localNotLoaded: 'غير محمّل', localCached: 'محفوظ على الجهاز', localLoading: 'جارٍ التحميل… {p}%',
+      localStarting: 'جارٍ التشغيل…', localNoGpu: '✗ متصفحك لا يدعم تشغيل النموذج',
+      localNoGpuMsg: 'متصفحك أو جهازك لا يدعم WebGPU. استخدمي Chrome أو Edge الحديث على كومبيوتر، أو اختاري Gemini.',
+      localNeedLoad: 'حمّلي النموذج أولاً (الزر في الأعلى).', localDeleted: 'تم حذف النموذج من الجهاز', localFail: 'تعذر تشغيل النموذج: {e}',
       tabRewrite: 'إعادة الصياغة', rwTitle: 'إعادة الصياغة بالذكاء الاصطناعي',
       rwLede: 'الصقي نصك بالعربية أو الإنكليزية، فيعيد الذكاء الاصطناعي صياغته بكلمات وتراكيب جديدة مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر.',
       keyTitle: 'مفتاح Gemini (مجاني)', keyStep1: 'افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّلي دخول بحساب Google.',
@@ -63,7 +72,7 @@
       fixedN: 'تم الإصلاح التلقائي (عدد التعديلات: {n})', fixedNone: 'لا يوجد ما يُصلح تلقائياً', copied: 'تم النسخ',
       replaced: 'تم الاستبدال', baselineSet: 'صار النص الحالي هو الأصل', restored: 'رجع النص الأصلي',
       noChanges: 'لم يتغيّر شيء بعد. أي تعديل تسوّينه سيظهر هنا باللون الأحمر.',
-      privacy: '🔒 الفحص كله يعمل داخل متصفحك. فقط «إعادة الصياغة» ترسل النص إلى Google بمفتاحك الخاص.',
+      privacy: '🔒 كل شيء يعمل داخل متصفحك. فقط إعادة الصياغة بـ Gemini ترسل النص إلى Google بمفتاحك الخاص.',
       credits: 'قوائم العلامات مأخوذة من صفحتي ويكيبيديا «Signs of AI writing» و «Plagiarism» (رخصة CC BY-SA 4.0).',
       aboutHeading: 'من نحن',
       aboutLede: '«نصّي» أداة مجانية لمساعدة الباحثين والطلبة على كتابة نصوص أصيلة: تكشف علامات كتابة الذكاء الاصطناعي في النصوص الإنكليزية، وتبيّن العبارات المنقولة حرفياً من المصادر.',
@@ -81,6 +90,15 @@
       tabSigns: 'AI-writing signs', tabSources: 'Copied-text check', tabGuide: 'Guide', tabAbout: 'About',
       signsTitle: 'AI-writing signs',
       signsLede: 'Paste English text. Phrases typical of AI writing get highlighted; click any highlighted phrase to pick a replacement.',
+      engTitle: 'Paraphrasing engine', engLocal: 'In your browser', engLocalSub: 'Completely free, no key or account, and your text never leaves your device. Needs a computer with Chrome or Edge.',
+      engGemini: 'Gemini by Google', engGeminiSub: 'More accurate, especially for Arabic, and works on phones. Needs a free key.',
+      localTitle: 'In-browser model', localSize: 'Model:', sizeBest: 'Most accurate (about 1.4 GB)', sizeLight: 'Lighter (about 1 GB)',
+      localLoad: 'Download and start the model', localLoadCached: 'Start the model', localDelete: 'Delete model from this device',
+      localHint: 'Downloaded once only; it then stays in your browser and works even offline. Wi-Fi recommended.',
+      localReady: '✓ Ready', localNotLoaded: 'Not loaded', localCached: 'Saved on this device', localLoading: 'Downloading… {p}%',
+      localStarting: 'Starting…', localNoGpu: '✗ Your browser cannot run the model',
+      localNoGpuMsg: 'Your browser or device does not support WebGPU. Use a recent Chrome or Edge on a computer, or choose Gemini.',
+      localNeedLoad: 'Load the model first (button above).', localDeleted: 'Model deleted from this device', localFail: 'Could not start the model: {e}',
       tabRewrite: 'Paraphrase', rwTitle: 'AI paraphrasing',
       rwLede: 'Paste Arabic or English text. AI rewrites it with new wording and structure, keeping the meaning, numbers, terms and citations.',
       keyTitle: 'Gemini key (free)', keyStep1: 'Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.',
@@ -123,7 +141,7 @@
       fixedN: 'Fixed {n} places automatically', fixedNone: 'Nothing to auto-fix', copied: 'Copied',
       replaced: 'Replaced', baselineSet: 'Current text is now the original', restored: 'Original restored',
       noChanges: 'Nothing changed yet. Every edit you make will show here in red.',
-      privacy: '🔒 All checks run in your browser. Only "Paraphrase" sends text to Google, with your own key.',
+      privacy: '🔒 Everything runs in your browser. Only paraphrasing with Gemini sends text to Google, with your own key.',
       credits: 'Pattern lists adapted from Wikipedia\'s "Signs of AI writing" and "Plagiarism" pages (CC BY-SA 4.0).',
       aboutHeading: 'About',
       aboutLede: 'Nassi is a free tool that helps researchers and students write original text: it finds AI-writing patterns in English text and shows passages copied word-for-word from sources.',
@@ -179,6 +197,7 @@
     runSources();
     renderKey();
     renderRewrite();
+    renderEngine();
   }
   $('#lang-btn').addEventListener('click', function () {
     lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); applyLang();
@@ -526,11 +545,71 @@
   function errText(e) {
     if (!e) return t('rwError', { e: '' });
     if (e.code === 'NO_KEY') return t('rwNeedKey');
+    if (e.code === 'NO_WEBGPU') return t('localNoGpuMsg');
+    if (e.code === 'NOT_LOADED') return t('localNeedLoad');
     if (e.status === 429 || /quota|rate/i.test(e.message)) return t('rwQuota');
     if (e.status === 400 && /key/i.test(e.message) || e.status === 401 || e.status === 403) return t('rwBadKey');
     if (e instanceof TypeError) return t('rwNet');
     return t('rwError', { e: e.message });
   }
+
+  function engine() { return (($('input[name="rw-engine"]:checked') || {}).value) || 'local'; }
+  function localSize() { return (($('input[name="local-size"]:checked') || {}).value) || 'best'; }
+  var localStatus = { state: '', cached: false, gpu: null, pct: 0 };
+
+  function renderEngine() {
+    var eng = engine();
+    $('#local-box').hidden = eng !== 'local';
+    $('#key-box').hidden = eng !== 'gemini';
+    var st = $('#local-state'), ls = localStatus;
+    var ready = AI.isLocalReady() && ls.state === 'ready';
+    st.className = 'key-state ' + (ls.gpu === false ? 'bad' : ready ? 'ok' : '');
+    st.textContent = ls.gpu === false ? t('localNoGpu') : ready ? t('localReady') : ls.state === 'loading' ? t('localLoading', { p: ls.pct })
+      : ls.state === 'starting' ? t('localStarting') : ls.cached ? t('localCached') : t('localNotLoaded');
+    var btn = $('#local-load');
+    btn.textContent = ls.cached ? t('localLoadCached') : t('localLoad');
+    btn.hidden = ready;
+    btn.disabled = ls.gpu === false || ls.state === 'loading' || ls.state === 'starting';
+    $('#local-delete').hidden = !(ls.cached || ready);
+    $('#local-progress').hidden = !(ls.state === 'loading' || ls.state === 'starting');
+    $('#local-bar').style.width = ls.pct + '%';
+  }
+  function refreshLocal() {
+    AI.webgpuSupport().then(function (g) {
+      localStatus.gpu = g.ok;
+      if (!g.ok) { renderEngine(); return; }
+      return AI.isLocalCached(localSize()).then(function (c) { localStatus.cached = c; renderEngine(); });
+    });
+  }
+  $$('input[name="rw-engine"]').forEach(function (r) { r.addEventListener('change', function () { try { localStorage.setItem('nassi.engine', engine()); } catch (e) { /* ignore */ } renderEngine(); }); });
+  $$('input[name="local-size"]').forEach(function (r) { r.addEventListener('change', function () { localStatus.state = ''; refreshLocal(); }); });
+  try {
+    var savedEng = localStorage.getItem('nassi.engine'); if (savedEng) { var re = $('input[name="rw-engine"][value="' + savedEng + '"]'); if (re) re.checked = true; }
+    var savedSize = localStorage.getItem('nassi.localModel'); if (savedSize) { var rs = $('input[name="local-size"][value="' + savedSize + '"]'); if (rs) rs.checked = true; }
+  } catch (e) { /* ignore */ }
+
+  function startLocal() {
+    localStatus.state = 'loading'; localStatus.pct = 0; renderEngine();
+    return AI.loadLocal(localSize(), function (r) {
+      var pct = Math.round((r.progress || 0) * 100);
+      localStatus.pct = pct;
+      localStatus.state = pct >= 100 ? 'starting' : 'loading';
+      $('#local-text').textContent = r.text || '';
+      renderEngine();
+    }).then(function () {
+      localStatus.state = 'ready'; localStatus.cached = true; renderEngine(); toast(t('localReady'));
+    }, function (e) {
+      localStatus.state = '';
+      if (e && e.code === 'NO_WEBGPU') { localStatus.gpu = false; toast(t('localNoGpuMsg')); }
+      else toast(t('localFail', { e: (e && e.message) || '' }));
+      renderEngine();
+      throw e;
+    });
+  }
+  $('#local-load').addEventListener('click', function () { startLocal().catch(function () { /* shown */ }); });
+  $('#local-delete').addEventListener('click', function () {
+    AI.deleteLocal(localSize()).then(function () { localStatus.state = ''; localStatus.cached = false; renderEngine(); toast(t('localDeleted')); });
+  });
 
   var rwBase = '';
   function renderRewrite() {
@@ -559,15 +638,25 @@
   $('#rw-btn').addEventListener('click', function () {
     var text = rwIn.value;
     if (!text.trim()) { toast(t('rwNeedText')); return; }
-    if (!AI.getKey()) { toast(t('rwNeedKey')); $('#key-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#key-input').focus(); return; }
+    var eng = engine();
+    if (eng === 'gemini' && !AI.getKey()) { toast(t('rwNeedKey')); $('#key-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#key-input').focus(); return; }
+    if (eng === 'local' && localStatus.gpu === false) { toast(t('localNoGpuMsg')); return; }
     var btn = $('#rw-btn');
     var level = ($('input[name="rw-level"]:checked') || {}).value || 'medium';
     var tone = ($('input[name="rw-tone"]:checked') || {}).value || 'academic';
     btn.disabled = true; btn.classList.add('loading');
-    $('#rw-progress').textContent = t('rwWorking', { d: 0, t: AI.chunks(text, 900).length });
-    AI.paraphrase(text, { level: level, tone: tone, onProgress: function (d, n) { $('#rw-progress').textContent = t('rwWorking', { d: d, t: n }); } })
+    var total = AI.chunks(text, eng === 'local' ? 220 : 900).length;
+    $('#rw-progress').textContent = t('rwWorking', { d: 0, t: total });
+    var prog = function (d, n) { $('#rw-progress').textContent = t('rwWorking', { d: d, t: n }); };
+    var run = eng === 'local'
+      ? (AI.isLocalReady() ? Promise.resolve() : startLocal()).then(function () {
+          $('#rw-progress').textContent = t('rwWorking', { d: 0, t: total });
+          return AI.paraphraseLocal(text, { level: level, tone: tone, onProgress: prog });
+        })
+      : AI.paraphrase(text, { level: level, tone: tone, onProgress: prog });
+    run
       .then(function (out) {
-        rwBase = text; rwOut.value = out; renderRewrite(); renderKey('ok');
+        rwBase = text; rwOut.value = out; renderRewrite(); if (eng === 'gemini') renderKey('ok');
         $('#rw-progress').textContent = ''; toast(t('rwDone'));
         $('#rw-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, function (e) {
@@ -629,6 +718,7 @@
   }
 
   // ================================================================== init
+  refreshLocal();
   addSource('');
   applyLang();
   showTab(location.hash.slice(1) || 'signs');

@@ -145,7 +145,99 @@
     return pickModel(key).then(function (name) { setKey(key); setModel(name); return name; });
   }
 
-  var AI = { paraphrase: paraphrase, testKey: testKey, getKey: getKey, setKey: setKey, getModel: getModel, setModel: setModel, chunks: chunks };
+  // ------------------------------------------------------------------ in-browser model (WebLLM)
+  var WEBLLM = 'https://esm.run/@mlc-ai/web-llm@0.2.89';
+  var LOCAL_MODELS = {
+    best: { f16: 'Qwen3.5-2B-q4f16_1-MLC', f32: 'Qwen3.5-2B-q4f32_1-MLC', sizeMB: 1400 },
+    light: { f16: 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC', f32: 'Qwen2.5-1.5B-Instruct-q4f32_1-MLC', sizeMB: 950 }
+  };
+  var local = { engine: null, modelId: '', loading: null, lib: null };
+
+  function webgpuSupport() {
+    if (typeof navigator === 'undefined' || !navigator.gpu) return Promise.resolve({ ok: false, f16: false });
+    return navigator.gpu.requestAdapter().then(function (a) {
+      if (!a) return { ok: false, f16: false };
+      return { ok: true, f16: a.features && a.features.has('shader-f16') };
+    }).catch(function () { return { ok: false, f16: false }; });
+  }
+  function loadLib() {
+    if (!local.lib) local.lib = import(WEBLLM);
+    return local.lib;
+  }
+  function localModelId(size, f16) { var m = LOCAL_MODELS[size] || LOCAL_MODELS.best; return f16 ? m.f16 : m.f32; }
+
+  /** Download (first time) and start the in-browser model. onProgress({progress:0..1, text}) */
+  function loadLocal(size, onProgress) {
+    return webgpuSupport().then(function (gpu) {
+      if (!gpu.ok) { var e = new Error('NO_WEBGPU'); e.code = 'NO_WEBGPU'; throw e; }
+      var id = localModelId(size, gpu.f16);
+      if (local.engine && local.modelId === id) return id;
+      if (local.loading && local.loadingId === id) return local.loading;
+      local.loadingId = id;
+      local.loading = loadLib().then(function (lib) {
+        var cb = function (r) { if (onProgress) onProgress({ progress: r.progress || 0, text: r.text || '' }); };
+        var make = (typeof Worker !== 'undefined')
+          ? lib.CreateWebWorkerMLCEngine(new Worker(new URL('local-worker.js', document.baseURI), { type: 'module' }), id, { initProgressCallback: cb })
+          : lib.CreateMLCEngine(id, { initProgressCallback: cb });
+        return make;
+      }).then(function (engine) {
+        local.engine = engine; local.modelId = id; local.loading = null;
+        try { localStorage.setItem('nassi.localModel', size); } catch (e) { /* ignore */ }
+        return id;
+      }, function (err) { local.loading = null; throw err; });
+      return local.loading;
+    });
+  }
+  function isLocalCached(size) {
+    return webgpuSupport().then(function (gpu) {
+      if (!gpu.ok) return false;
+      return loadLib().then(function (lib) { return lib.hasModelInCache(localModelId(size, gpu.f16)); }).catch(function () { return false; });
+    });
+  }
+  function deleteLocal(size) {
+    return webgpuSupport().then(function (gpu) {
+      return loadLib().then(function (lib) {
+        var id = localModelId(size, gpu.f16);
+        if (local.engine && local.modelId === id) { try { local.engine.unload(); } catch (e) { /* ignore */ } local.engine = null; local.modelId = ''; }
+        return lib.deleteModelAllInfoInCache(id);
+      });
+    });
+  }
+
+  function cleanOut(t) {
+    return String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^\s*(?:Here is|Here's)[^\n]*:\s*\n/i, '').trim();
+  }
+
+  /** Paraphrase with the in-browser model. */
+  function paraphraseLocal(text, opts) {
+    opts = opts || {};
+    if (!local.engine) { var e = new Error('NOT_LOADED'); e.code = 'NOT_LOADED'; return Promise.reject(e); }
+    var sys = systemPrompt(opts.level || 'medium', opts.tone || 'academic');
+    var parts = chunks(text, 220);
+    var results = [];
+    var p = Promise.resolve();
+    parts.forEach(function (part, i) {
+      p = p.then(function () {
+        var lead = (part.match(/^\s*/) || [''])[0], trail = (part.match(/\s*$/) || [''])[0];
+        if (!part.trim()) { results.push(part); return; }
+        return local.engine.chat.completions.create({
+          messages: [{ role: 'system', content: sys }, { role: 'user', content: part.trim() }],
+          temperature: 0.6, max_tokens: 1400,
+          extra_body: { enable_thinking: false }
+        }).then(function (r) {
+          var out = cleanOut(r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content);
+          if (!out) throw new Error('Empty answer');
+          results.push(lead + out + trail);
+          if (opts.onProgress) opts.onProgress(i + 1, parts.length);
+        });
+      });
+    });
+    return p.then(function () { return results.join(''); });
+  }
+
+  var AI = { paraphrase: paraphrase, paraphraseLocal: paraphraseLocal, loadLocal: loadLocal, isLocalCached: isLocalCached,
+    deleteLocal: deleteLocal, webgpuSupport: webgpuSupport, LOCAL_MODELS: LOCAL_MODELS, isLocalReady: function () { return !!local.engine; },
+    localModelId: function () { return local.modelId; }, testKey: testKey, getKey: getKey, setKey: setKey, getModel: getModel, setModel: setModel, chunks: chunks };
   if (typeof module !== 'undefined' && module.exports) module.exports = AI;
   else root.NassiAI = AI;
 })(typeof window !== 'undefined' ? window : this);
