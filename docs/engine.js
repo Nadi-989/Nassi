@@ -53,11 +53,12 @@
       tip: 'AI cliché. Usually delete.' },
 
     // --- Avoiding plain is/has
-    { cat: 'copula', re: /\b(serves|served|stands|stood|functions|functioned|operates|operated) as (an?|the)\b/gi,
-      tip: 'Use plain "is/was".',
+    { cat: 'copula', re: /\b(serves|served|serve|serving|stands|stood|stand|functions|functioned|function|operates|operated|operate) as (an?|the)\b/gi,
+      tip: 'Use plain "is / are / was".',
       fix: function (m, verb, art) {
-        var past = /ed$|stood$/i.test(verb);
-        return matchCase(m, (past ? 'was ' : 'is ') + art);
+        var v = verb.toLowerCase();
+        var word = /ed$|stood$/.test(v) ? 'was' : /ing$/.test(v) ? 'being' : /s$/.test(v) ? 'is' : 'are';
+        return matchCase(m, word + ' ' + art);
       } },
     { cat: 'copula', re: /\bboasts?\b/gi,
       tip: '"Boasts" meaning "has" is a promotional AI word.',
@@ -277,6 +278,7 @@
     { re: /^,\s+(?:highlighting|underscoring|emphasi[sz]ing|reflecting|symboli[sz]ing|showcasing|ensuring|fostering|contributing to|cementing|solidifying|marking)/i, alts: [''] },
     { re: /^additionally,?\s*$/i, alts: ['Also, ', 'In addition, ', ''] },
     { re: /^(serves|stands|functions|operates) as (an?|the)$/i, alts: function (m) { return ['is ' + m[2]]; } },
+    { re: /^(serve|stand|function|operate) as (an?|the)$/i, alts: function (m) { return ['are ' + m[2], 'is ' + m[2]]; } },
     { re: /^(served|stood|functioned|operated) as (an?|the)$/i, alts: function (m) { return ['was ' + m[2]]; } }
   ];
 
