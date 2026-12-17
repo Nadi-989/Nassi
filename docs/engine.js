@@ -271,8 +271,10 @@
   // Patterns that cover whole phrases: suggest by regex on the matched text.
   var PHRASE_SUGGEST = [
     { re: /^(?:plays?|played|playing) an? \w+ role$/i, alts: ['matters', 'is important', 'helps', ''] },
-    { re: /^(?:stands|stood|serves|served) as an? (?:testament|reminder|symbol|beacon)$/i, alts: ['shows', 'is a sign of', 'is an example of'] },
-    { re: /^(?:is|was) an? (?:testament|reminder) to$/i, alts: ['shows', 'is a sign of', 'is an example of'] },
+    { re: /^(?:stands|serves) as an? (?:testament|reminder|symbol|beacon)$/i, alts: ['clearly shows', 'is a sign of', 'is an example of'] },
+    { re: /^(?:stood|served) as an? (?:testament|reminder|symbol|beacon)$/i, alts: ['clearly showed', 'was a sign of', 'was an example of'] },
+    { re: /^is an? (?:testament|reminder) to$/i, alts: ['clearly shows', 'is clear evidence of', 'is a sign of'] },
+    { re: /^was an? (?:testament|reminder) to$/i, alts: ['clearly showed', 'was clear evidence of', 'was a sign of'] },
     { re: /^(?:experts|observers|critics|scholars|analysts|researchers|some) /i, alts: ['[Name] argues', '[Name] notes', ''] },
     { re: /^(?:in summary|in conclusion|overall|to sum up|ultimately|in essence),?\s*$/i, alts: [''] },
     { re: /^,\s+(?:highlighting|underscoring|emphasi[sz]ing|reflecting|symboli[sz]ing|showcasing|ensuring|fostering|contributing to|cementing|solidifying|marking)/i, alts: [''] },
@@ -491,13 +493,16 @@
     return (before + join + after).replace(/ ,/g, ',').replace(/,\s*([.!?])/g, '$1');
   }
 
-  // Categories whose phrases can simply be removed when there is no better alternative.
-  var DELETABLE = { filler: 1, summary: 1, leftovers: 1, superficial: 1, style: 1 };
+  // Meaning-safe clean-up rules:
+  //  - words are swapped only for their closest plain equivalent (the first alternative);
+  //  - only text that carries no information is removed (filler, chatbot leftovers, summary openers, formatting);
+  //  - anything that carries a claim or needs the writer (-ing analysis tails, vague attributions,
+  //    "not just X, it's Y", "despite... faces challenges") is left highlighted for review.
+  var REMOVABLE = { filler: 1, leftovers: 1, style: 1 };
+  var NEVER_AUTO = { vague: 1, parallelism: 1, superficial: 1 };
 
   /**
-   * One-click clean: every highlighted phrase gets its first alternative, or is removed if it is
-   * pure filler. Phrases that need the writer (vague attribution, parallelism) are left for review.
-   * Returns { text, changes, remaining }
+   * One-click, meaning-preserving clean-up. Returns { text, changes, remaining }
    */
   function cleanAll(text) {
     var changes = 0;
@@ -506,12 +511,18 @@
       var ms = analyze(text), did = 0;
       for (var i = ms.length - 1; i >= 0; i--) {
         var m = ms[i];
-        if (m.cat === 'vague' || m.cat === 'parallelism') continue;
+        if (NEVER_AUTO[m.cat]) continue;
+        if (m.cat === 'summary' && !/^(?:in summary|in conclusion|overall|to sum up|ultimately|in essence),?\s*$/i.test(m.text.trim())) continue;
         var all = suggest(m.text).filter(function (o) { return !/\[/.test(o); });
         var real = all.filter(function (o) { return o; });
-        // An explicit '' first in the list means "best removed"; otherwise take the first alternative.
-        var pick = (all[0] === '' && (DELETABLE[m.cat] || all.length > 1)) ? '' : real.length ? real[0] : (DELETABLE[m.cat] ? '' : null);
-        if (pick === null) continue;
+        var pick;
+        if (all[0] === '') {
+          // Removal is listed as the best option: allow it only where nothing of substance is lost.
+          if (REMOVABLE[m.cat] || m.cat === 'summary' || m.cat === 'puffery') pick = '';
+          else continue;
+        } else if (real.length) pick = real[0];
+        else if (REMOVABLE[m.cat]) pick = '';
+        else continue;
         text = applyAt(text, m, pick); did++;
       }
       changes += did;

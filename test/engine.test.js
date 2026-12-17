@@ -144,7 +144,8 @@ t('diff aligns inserted sentences and long texts', () => {
 console.log(pass + ' passed');
 t('cleanAll produces clean readable text', () => {
   const r = E.cleanAll('In summary, the market plays a pivotal role in shaping the cultural landscape of the city. I hope this helps!');
-  assert.strictEqual(r.text, 'The market shapes the cultural field of the city.');
+  assert.strictEqual(r.text, 'The market is important in shaping the cultural field of the city.');
+  assert(/, showcasing their work/.test(E.cleanAll('They sing, showcasing their work.').text), 'claims are kept');
   const r2 = E.cleanAll('Experts argue it is not just a trend, it\'s a shift.');
   assert(/Experts argue/.test(r2.text), 'vague attribution is left for the writer');
   assert.strictEqual(E.cleanAll('Plain text is fine.').text, 'Plain text is fine.');
