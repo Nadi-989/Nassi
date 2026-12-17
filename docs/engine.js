@@ -458,6 +458,54 @@
     return { ops: final, removed: removed, added: added, changes: changes };
   }
 
+  /** Replace one analyzed match with a value ("" deletes it), keeping spacing and capitals tidy. */
+  function applyAt(text, m, value) {
+    var before = text.slice(0, m.start), after = text.slice(m.end);
+    var lead = (m.text.match(/^\s*/) || [''])[0], trail = (m.text.match(/\s*$/) || [''])[0];
+    if (value !== '') {
+      var v = value;
+      var sentenceStart = /(^|[.!?]\s*|\n\s*)$/.test(before + lead);
+      if (sentenceStart) v = v.charAt(0).toUpperCase() + v.slice(1);
+      return before + lead + v + trail + after;
+    }
+    before = before.replace(/[ \t]+$/, '');
+    after = after.replace(/^[ \t]+/, '');
+    var atStart = /(^|[.!?]["')\]]*|\n)$/.test(before);
+    if (atStart) after = after.replace(/^,\s*/, '').replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
+    var join = (before && after && !/^[.,;:!?)\]]/.test(after) && !/[\n(\[]$/.test(before)) ? ' ' : '';
+    return (before + join + after).replace(/ ,/g, ',').replace(/,\s*([.!?])/g, '$1');
+  }
+
+  // Categories whose phrases can simply be removed when there is no better alternative.
+  var DELETABLE = { filler: 1, summary: 1, leftovers: 1, superficial: 1, style: 1 };
+
+  /**
+   * One-click clean: every highlighted phrase gets its first alternative, or is removed if it is
+   * pure filler. Phrases that need the writer (vague attribution, parallelism) are left for review.
+   * Returns { text, changes, remaining }
+   */
+  function cleanAll(text) {
+    var changes = 0;
+    for (var pass = 0; pass < 4; pass++) {
+      var fixed = autoFix(text); changes += fixed.changes; text = fixed.text;
+      var ms = analyze(text), did = 0;
+      for (var i = ms.length - 1; i >= 0; i--) {
+        var m = ms[i];
+        if (m.cat === 'vague' || m.cat === 'parallelism') continue;
+        var all = suggest(m.text).filter(function (o) { return !/\[/.test(o); });
+        var real = all.filter(function (o) { return o; });
+        // An explicit '' first in the list means "best removed"; otherwise take the first alternative.
+        var pick = (all[0] === '' && (DELETABLE[m.cat] || all.length > 1)) ? '' : real.length ? real[0] : (DELETABLE[m.cat] ? '' : null);
+        if (pick === null) continue;
+        text = applyAt(text, m, pick); did++;
+      }
+      changes += did;
+      if (!did) break;
+    }
+    text = autoFix(text).text;
+    return { text: text, changes: changes, remaining: analyze(text).length };
+  }
+
   function wordCount(text) { return _wordCount(text); }
   function _wordCount(text) {
     var m = text.match(/[A-Za-z0-9\u00C0-\u024F'’-]+/g);
@@ -615,7 +663,7 @@
 
   var Engine = { CATEGORIES: CATEGORIES, RULES: RULES, analyze: analyze, autoFix: autoFix,
     summarize: summarize, overlap: overlap, tokenize: tokenize, wordCount: wordCount,
-    suggest: suggest, diff: diff, matchCase: matchCase };
+    suggest: suggest, diff: diff, matchCase: matchCase, applyAt: applyAt, cleanAll: cleanAll };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
   else root.Engine = Engine;

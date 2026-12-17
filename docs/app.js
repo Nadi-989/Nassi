@@ -21,6 +21,8 @@
       tabSigns: 'علامات الذكاء الاصطناعي', tabSources: 'فحص النسخ', tabGuide: 'إرشادات', tabAbout: 'من نحن',
       signsTitle: 'علامات كتابة الذكاء الاصطناعي',
       signsLede: 'الصقي نصاً إنكليزياً. تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي، واضغطي على أي عبارة ملوّنة لتختاري بديلاً لها.',
+      cleanAll: '✨ تنظيف كامل', cleanDone: 'تم التنظيف: {n} تعديل. بقيت {r} علامة تحتاج مراجعتك.', cleanDoneAll: 'تم التنظيف: {n} تعديل. النص صار نظيفاً.',
+      cleanHint: '«تنظيف كامل» يبدّل كل العبارات الملوّنة ببدائلها ويحذف الحشو مرة واحدة، ويطلع نصاً نظيفاً. كل تعديل يظهر بالأحمر في قسم التغييرات، فراجعيه قبل الاستخدام.',
       yourText: 'نصّك', pastePh: 'الصقي نصك الإنكليزي هنا…', autoFix: 'إصلاح تلقائي آمن', undo: 'تراجع', sample: 'جرّبي مثالاً', clear: 'مسح',
       fixHint: 'الإصلاح التلقائي يغيّر فقط ما هو آمن دائماً، مثل utilize إلى use، و serves as إلى is، وحذف جمل المحادثة المنسية. الباقي يتلوّن لتختاري له بديلاً.',
       results: 'النتيجة', copy: 'نسخ النص', signsFound: 'علامة', clickHint: 'اضغطي على أي كلمة ملوّنة لتظهر شبكة البدائل.',
@@ -64,6 +66,8 @@
       tabSigns: 'AI-writing signs', tabSources: 'Copied-text check', tabGuide: 'Guide', tabAbout: 'About',
       signsTitle: 'AI-writing signs',
       signsLede: 'Paste English text. Phrases typical of AI writing get highlighted; click any highlighted phrase to pick a replacement.',
+      cleanAll: '✨ Clean everything', cleanDone: 'Cleaned: {n} edits. {r} signs left for you to review.', cleanDoneAll: 'Cleaned: {n} edits. The text is clean.',
+      cleanHint: '"Clean everything" replaces every highlighted phrase with its first alternative and removes filler in one go. Every edit shows in red under Changes, so review it before use.',
       yourText: 'Your text', pastePh: 'Paste your English text here…', autoFix: 'Safe auto-fix', undo: 'Undo', sample: 'Try a sample', clear: 'Clear',
       fixHint: 'Auto-fix only changes what is always safe, like "utilize" → "use", "serves as" → "is", and leftover chatbot lines. Everything else is highlighted for you to choose.',
       results: 'Result', copy: 'Copy text', signsFound: 'signs', clickHint: 'Click any highlighted word to see a grid of alternatives.',
@@ -345,6 +349,13 @@
   input.addEventListener('input', debounce(function () { runSigns(); }, 200));
   input.addEventListener('paste', function () {
     if (!input.value.trim()) { setTimeout(function () { state.original = input.value; state.undo = []; state.ignored.clear(); runSigns(); }, 0); }
+  });
+  $('#clean-btn').addEventListener('click', function () {
+    var r = E.cleanAll(input.value);
+    if (r.text === input.value) { toast(t('fixedNone')); return; }
+    setText(r.text);
+    toast(state.matches.length ? t('cleanDone', { n: r.changes, r: state.matches.length }) : t('cleanDoneAll', { n: r.changes }));
+    var box = $('.changes-box'); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#fix-btn').addEventListener('click', function () {
     var r = E.autoFix(input.value);

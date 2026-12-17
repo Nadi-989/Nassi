@@ -102,6 +102,8 @@ textarea:focus { outline: 3px solid var(--glaze); outline-offset: 0; }
   border-radius: var(--radius-s); padding: 9px 18px; cursor: pointer;
 }
 .btn:hover { background: var(--lapis-deep); }
+.btn-gold { background: var(--glaze); color: #1d1606; }
+.btn-gold:hover { background: #b5841f; }
 .btn-quiet {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   border-radius: var(--radius-s); padding: 8px 14px; cursor: pointer;
