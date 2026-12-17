@@ -392,10 +392,13 @@
     function flushPair() {
       // Pair changed sentences in order; compare each pair word by word.
       var k = Math.max(bufA.length, bufB.length);
-      if (bufA.length === bufB.length || k <= 40) {
-        for (var i = 0; i < k; i++) raw = raw.concat(tokenOps(bufA[i] || '', bufB[i] || ''));
+      var ja = bufA.join(''), jb = bufB.join('');
+      var size = diffTokens(ja).length * diffTokens(jb).length;
+      if (bufA.length !== bufB.length && size <= 4e6) {
+        // Sentences were added or removed: compare the whole stretch word by word.
+        raw = raw.concat(tokenOps(ja, jb));
       } else {
-        raw = raw.concat(tokenOps(bufA.join(''), bufB.join('')));
+        for (var i = 0; i < k; i++) raw = raw.concat(tokenOps(bufA[i] || '', bufB[i] || ''));
       }
       bufA = []; bufB = [];
     }
@@ -428,6 +431,18 @@
       if (last && last.type === o.type) last.text += o.text;
       else ops.push({ type: o.type, text: o.text });
     });
+    // Slide pure insertions/deletions right past leading punctuation/spaces they share with the
+    // following text, so "here| . New sentence|. Three" reads "here. |New sentence. |Three".
+    for (var z = 1; z < ops.length - 1; z++) {
+      var cur = ops[z], prev = ops[z - 1], next = ops[z + 1];
+      if (cur.type === 'eq' || prev.type !== 'eq' || next.type !== 'eq') continue;
+      while (cur.text && next.text && cur.text[0] === next.text[0] && /[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]/.test(cur.text[0])) {
+        prev.text += cur.text[0];
+        cur.text = cur.text.slice(1) + cur.text[0];
+        next.text = next.text.slice(1);
+      }
+    }
+    ops = ops.filter(function (o) { return o.text.length; });
     // Reorder runs of del/ins so each change shows del then ins.
     var final = [], bufD = '', bufI = '';
     function flush() {
