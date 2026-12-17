@@ -132,3 +132,13 @@ t('filler removed at sentence start is capitalised', () => {
   assert.strictEqual(E.autoFix('Done. It is worth noting that the team won.').text, 'Done. The team won.');
 });
 console.log(pass + ' passed');
+t('diff aligns inserted sentences and long texts', () => {
+  const d = E.diff('One. Two utilized here. Three. Four.', 'One. Two used here. New sentence. Three.');
+  assert.deepStrictEqual(d.changes, [{ from: 'utilized', to: 'used' }, { from: '', to: 'New sentence.' }, { from: 'Four.', to: '' }]);
+  const base = 'The team utilized a plethora of tools. It is worth noting that prior to the study it failed. ';
+  const t1 = base.repeat(800), t2 = E.autoFix(t1).text, d2 = E.diff(t1, t2);
+  assert(d2.changes.length >= 1600, 'changes ' + d2.changes.length);
+  assert.strictEqual(d2.ops.filter(o => o.type !== 'ins').map(o => o.text).join(''), t1);
+  assert.strictEqual(d2.ops.filter(o => o.type !== 'del').map(o => o.text).join(''), t2);
+});
+console.log(pass + ' passed');

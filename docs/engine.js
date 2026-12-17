@@ -326,43 +326,84 @@
   /**
    * Word-level diff. Returns { ops:[{type:'eq'|'del'|'ins', text}], removed, added, changes:[{from,to}] }
    */
-  function diff(a, b) {
+  // LCS on two arrays of strings -> [{type, text}]. Falls back to one replace block if too big.
+  function lcsOps(a2, b2, ka, kb) {
+    ka = ka || a2; kb = kb || b2;
+    var n = a2.length, m = b2.length, mid = [];
+    if (n * m > 9e6) {
+      if (n) mid.push({ type: 'del', text: a2.join('') });
+      if (m) mid.push({ type: 'ins', text: b2.join('') });
+      return mid;
+    }
+    var W = m + 1, dp = new Uint32Array((n + 1) * W);
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i * W + j] = ka[i] === kb[j] ? dp[(i + 1) * W + j + 1] + 1
+          : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+      }
+    }
+    var x = 0, y = 0;
+    while (x < n && y < m) {
+      if (ka[x] === kb[y]) {
+        if (a2[x] === b2[y]) mid.push({ type: 'eq', text: a2[x] });
+        else mid.push({ type: 'pair', a: a2[x], b: b2[y] });
+        x++; y++;
+      }
+      else if (dp[(x + 1) * W + y] >= dp[x * W + y + 1]) { mid.push({ type: 'del', text: a2[x++] }); }
+      else { mid.push({ type: 'ins', text: b2[y++] }); }
+    }
+    while (x < n) mid.push({ type: 'del', text: a2[x++] });
+    while (y < m) mid.push({ type: 'ins', text: b2[y++] });
+    return mid;
+  }
+
+  // Word-level ops between two strings (with common prefix/suffix trimmed).
+  function tokenOps(a, b) {
     var A = diffTokens(a), B = diffTokens(b);
-    // Trim common prefix/suffix for speed.
     var pre = 0;
     while (pre < A.length && pre < B.length && A[pre] === B[pre]) pre++;
     var suf = 0;
     while (suf < A.length - pre && suf < B.length - pre && A[A.length - 1 - suf] === B[B.length - 1 - suf]) suf++;
-    var a2 = A.slice(pre, A.length - suf), b2 = B.slice(pre, B.length - suf);
-    var n = a2.length, m = b2.length, mid = [];
+    var out = [];
+    if (pre) out.push({ type: 'eq', text: A.slice(0, pre).join('') });
+    out = out.concat(lcsOps(A.slice(pre, A.length - suf), B.slice(pre, B.length - suf)));
+    if (suf) out.push({ type: 'eq', text: A.slice(A.length - suf).join('') });
+    return out;
+  }
 
-    if (n * m > 9e6) {
-      // Too big for LCS: treat the middle as one replacement.
-      if (n) mid.push({ type: 'del', text: a2.join('') });
-      if (m) mid.push({ type: 'ins', text: b2.join('') });
-    } else {
-      var W = m + 1, dp = new Uint32Array((n + 1) * W);
-      for (var i = n - 1; i >= 0; i--) {
-        for (var j = m - 1; j >= 0; j--) {
-          dp[i * W + j] = a2[i] === b2[j] ? dp[(i + 1) * W + j + 1] + 1
-            : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
-        }
-      }
-      var x = 0, y = 0;
-      while (x < n && y < m) {
-        if (a2[x] === b2[y]) { mid.push({ type: 'eq', text: a2[x] }); x++; y++; }
-        else if (dp[(x + 1) * W + y] >= dp[x * W + y + 1]) { mid.push({ type: 'del', text: a2[x++] }); }
-        else { mid.push({ type: 'ins', text: b2[y++] }); }
-      }
-      while (x < n) mid.push({ type: 'del', text: a2[x++] });
-      while (y < m) mid.push({ type: 'ins', text: b2[y++] });
-    }
+  function sentences(text) {
+    // Each sentence keeps its trailing spaces; sentences are compared without them.
+    return text.match(/\s+$|^\s+|[^.!?\n]*(?:[.!?]+["')\]]*|\n|$)\s*/g).filter(function (x) { return x.length; });
+  }
 
+  /**
+   * Word-level diff. Long texts are first aligned sentence by sentence, then each changed
+   * stretch is compared word by word, so it stays fast and precise on long documents.
+   * Returns { ops:[{type:'eq'|'del'|'ins', text}], removed, added, changes:[{from,to}] }
+   */
+  function diff(a, b) {
     var raw = [];
-    if (pre) raw.push({ type: 'eq', text: A.slice(0, pre).join('') });
-    raw = raw.concat(mid);
-    if (suf) raw.push({ type: 'eq', text: A.slice(A.length - suf).join('') });
-
+    var SA = sentences(a), SB = sentences(b);
+    var trim = function (x) { return x.trim(); };
+    var sOps = lcsOps(SA, SB, SA.map(trim), SB.map(trim));
+    var bufA = [], bufB = [];
+    function flushPair() {
+      // Pair changed sentences in order; compare each pair word by word.
+      var k = Math.max(bufA.length, bufB.length);
+      if (bufA.length === bufB.length || k <= 40) {
+        for (var i = 0; i < k; i++) raw = raw.concat(tokenOps(bufA[i] || '', bufB[i] || ''));
+      } else {
+        raw = raw.concat(tokenOps(bufA.join(''), bufB.join('')));
+      }
+      bufA = []; bufB = [];
+    }
+    sOps.forEach(function (o) {
+      if (o.type === 'eq') { flushPair(); raw.push(o); }
+      else if (o.type === 'pair') { flushPair(); raw = raw.concat(tokenOps(o.a, o.b)); }
+      else if (o.type === 'del') bufA.push(o.text);
+      else bufB.push(o.text);
+    });
+    flushPair();
     // Merge neighbours of the same type; absorb lone whitespace between changes.
     var ops = [];
     raw.forEach(function (o) {

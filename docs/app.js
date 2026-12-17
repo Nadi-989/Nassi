@@ -249,12 +249,13 @@
     }
     var table = $('#changes-table');
     table.hidden = !d.changes.length;
-    $('tbody', table).innerHTML = d.changes.map(function (c, i) {
+    var MAX_ROWS = 500;
+    $('tbody', table).innerHTML = d.changes.slice(0, MAX_ROWS).map(function (c, i) {
       return '<tr><td>' + (i + 1) + '</td>' +
         '<td class="from">' + (c.from ? esc(c.from) : '<span class="empty">' + esc(t('inserted')) + '</span>') + '</td>' +
         '<td class="arrow">→</td>' +
         '<td class="to">' + (c.to ? esc(c.to) : '<span class="empty">' + esc(t('deleted')) + '</span>') + '</td></tr>';
-    }).join('');
+    }).join('') + (d.changes.length > MAX_ROWS ? '<tr><td colspan="4" class="empty">+ ' + (d.changes.length - MAX_ROWS) + '</td></tr>' : '');
     $('#restore-btn').disabled = a === b;
     $('#baseline-btn').disabled = a === b;
   }
