@@ -10,29 +10,32 @@ A free tool that helps researchers and students write original text. It finds AI
 
 - **علامات الذكاء الاصطناعي:** تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي حسب نوعها، مثل الكلمات المكررة (crucial و pivotal و showcase)، و serves as بدل is، وتركيب not only... but also، وجمل التلخيص، وبقايا المحادثة مثل I hope this helps.
 - **شبكة البدائل:** اضغطي على أي عبارة ملوّنة فتظهر شبكة كلمات بديلة قريبة بالمعنى. اختاري واحدة، أو احذفي العبارة، أو اكتبي بديلك، أو أبقيها.
+- **إعادة الصياغة بالذكاء الاصطناعي:** تبويب يعيد صياغة النص العربي أو الإنكليزي بنموذج Gemini من Google، بثلاث درجات (خفيفة ومتوسطة وقوية)، مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر. يعرض نسبة التشابه الحرفي مع الأصل والتغييرات بالأحمر. كل مستخدم يضيف مفتاح Gemini المجاني الخاص به من aistudio.google.com/apikey، والمفتاح يُحفظ في متصفحه فقط.
 - **تنظيف كامل:** زر واحد يبدّل كل العبارات الملوّنة ببدائلها ويحذف الحشو، ويطلع نصاً نظيفاً، مع عرض كل تعديل بالأحمر.
 - **إصلاح تلقائي آمن:** يغيّر فقط ما هو آمن دائماً، مثل utilize إلى use و in order to إلى to.
 - **التغييرات بالأحمر:** يظهر كل تعديل باللون الأحمر، مع عدد الكلمات التي تغيّرت ونسبتها، وجدول «قبل ← بعد».
 - **فحص النسخ:** الصقي نصك والمصادر (حتى 6 مصادر)، فتتلوّن العبارات المنقولة حرفياً مع نسبة النسخ من كل مصدر. يتعامل مع اختلافات الكتابة العربية (الهمزات والتشكيل والتاء المربوطة).
 - **عربي وإنكليزي:** الواجهة باللغتين، مع زر للتبديل.
-- **خصوصية كاملة:** كل شيء يعمل في متصفح المستخدم، ولا يُرفع أي نص إلى أي خادم، ولا يحتاج مفتاح API.
+- **خصوصية:** الفحص كله يعمل في متصفح المستخدم. فقط إعادة الصياغة ترسل النص مباشرة إلى Google بمفتاح المستخدم نفسه.
 
 ## Features
 
 - **AI-writing signs** highlighted by type, based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 - **Alternatives grid:** click any highlighted phrase to pick a replacement, delete it, type your own, or keep it.
+- **AI paraphrasing** (Arabic or English) with Google's Gemini, three strengths, keeping meaning, numbers, terms and citations; shows word-for-word similarity to the original and the changes in red. Each user adds their own free Gemini key (aistudio.google.com/apikey), stored only in their browser.
 - **Clean everything:** one click replaces every highlighted phrase and removes filler, with every edit shown in red.
 - **Safe auto-fix** for changes that are always safe.
 - **Changes in red:** word-level diff against the original, with counts, percentage and a before → after table.
 - **Copied-text check** against up to 6 sources, with per-source percentages. Arabic spelling variants are normalised.
 - **Arabic and English interface.**
-- **Private:** runs entirely in the browser. No server, no database, no API key.
+- **Private:** all checks run in the browser. Only paraphrasing sends text straight to Google, with the user's own key. No server, no database.
 
 ## كيف يعمل / How it works
 
 موقع ثابت (HTML و CSS و JavaScript) في مجلد `docs`، ولا يحتاج خادماً ولا قاعدة بيانات.
 
 - `docs/words.js`: قوائم الكلمات والعبارات وبدائلها (أكثر من 410 كلمة وعبارة، وأكثر من 1100 بديل). لإضافة كلمة اكتبي سطراً واحداً: `'word': ['alternative 1', 'alternative 2', ''],` فتتلوّن في النص وتظهر بدائلها في الشبكة.
+- `docs/ai.js`: الربط مع Gemini لإعادة الصياغة.
 - `docs/engine.js`: منطق الفحص، والإصلاح التلقائي، ومقارنة التغييرات، وفحص النسخ.
 
 Static site in `docs/`. Word lists (410+ entries, 1,100+ alternatives) live in `docs/words.js`; one line per word. Detection, auto-fix, diff and overlap logic live in `docs/engine.js`.

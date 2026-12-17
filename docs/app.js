@@ -21,6 +21,21 @@
       tabSigns: 'علامات الذكاء الاصطناعي', tabSources: 'فحص النسخ', tabGuide: 'إرشادات', tabAbout: 'من نحن',
       signsTitle: 'علامات كتابة الذكاء الاصطناعي',
       signsLede: 'الصقي نصاً إنكليزياً. تتلوّن العبارات الشائعة في كتابة الذكاء الاصطناعي، واضغطي على أي عبارة ملوّنة لتختاري بديلاً لها.',
+      tabRewrite: 'إعادة الصياغة', rwTitle: 'إعادة الصياغة بالذكاء الاصطناعي',
+      rwLede: 'الصقي نصك بالعربية أو الإنكليزية، فيعيد الذكاء الاصطناعي صياغته بكلمات وتراكيب جديدة مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر.',
+      keyTitle: 'مفتاح Gemini (مجاني)', keyStep1: 'افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّلي دخول بحساب Google.',
+      keyStep2: 'اضغطي Create API key وانسخي المفتاح.', keyStep3: 'الصقيه هنا واضغطي حفظ.', keySave: 'حفظ وتجربة', keyRemove: 'حذف المفتاح',
+      keyPrivacy: 'المفتاح يُحفظ في متصفحك فقط، ويُرسل مباشرة إلى Google عند إعادة الصياغة. لا يصل إلينا أي شيء.',
+      keyOk: '✓ المفتاح يعمل', keyNone: 'لا يوجد مفتاح', keyBad: '✗ المفتاح لا يعمل', keyChecking: 'جارٍ التحقق…', keyModel: 'النموذج المستخدم: {m}',
+      keyEmpty: 'الصقي المفتاح أولاً.', keyRemoved: 'تم حذف المفتاح',
+      rwInput: 'النص الأصلي', rwPh: 'الصقي النص الذي تريدين إعادة صياغته…', rwLevel: 'قوة التغيير:', lvLight: 'خفيفة', lvMedium: 'متوسطة', lvStrong: 'قوية',
+      rwTone: 'الأسلوب:', toneAcademic: 'أكاديمي', toneSimple: 'بسيط وواضح', rwBtn: '✨ أعيدي الصياغة', rwFromSigns: 'جلب النص من تبويب العلامات',
+      rwOutput: 'النص بعد إعادة الصياغة', rwToSigns: 'فحصه بتبويب العلامات', rwOutPh: 'سيظهر النص الجديد هنا…',
+      rwSim: 'تشابه حرفي مع الأصل', rwSigns: 'علامة ذكاء اصطناعي في النص الجديد',
+      rwNote: 'راجعي النص الجديد وتأكدي أن المعنى نفسه. وإذا كانت الفكرة من مصدر، اذكري المصدر حتى بعد إعادة الصياغة.',
+      rwNeedKey: 'أضيفي مفتاح Gemini أولاً (الخطوات في الأعلى).', rwNeedText: 'الصقي نصاً أولاً.', rwWorking: 'جارٍ إعادة الصياغة… ({d} من {t})',
+      rwDone: 'تمت إعادة الصياغة', rwError: 'حدث خطأ: {e}', rwQuota: 'انتهى الحد المجاني لهذا المفتاح مؤقتاً. انتظري دقيقة وحاولي مرة أخرى.',
+      rwBadKey: 'المفتاح غير صحيح أو انتهت صلاحيته.', rwNet: 'تعذر الاتصال بـ Google. تحققي من الإنترنت.',
       cleanAll: '✨ تنظيف كامل', cleanDone: 'تم التنظيف (عدد التعديلات: {n}). العلامات الباقية لمراجعتك: {r}.', cleanDoneAll: 'تم التنظيف (عدد التعديلات: {n}). النص صار نظيفاً.',
       cleanHint: '«تنظيف كامل» يحافظ على المعنى: يبدّل كل كلمة بأقرب بديل لها، ويحذف فقط الحشو الذي لا يحمل معلومة. أي عبارة فيها معلومة أو رأي تبقى ملوّنة لتقرري أنتِ. كل تعديل يظهر بالأحمر في قسم التغييرات.',
       yourText: 'نصّك', pastePh: 'الصقي نصك الإنكليزي هنا…', autoFix: 'إصلاح تلقائي آمن', undo: 'تراجع', sample: 'جرّبي مثالاً', clear: 'مسح',
@@ -48,7 +63,7 @@
       fixedN: 'تم الإصلاح التلقائي (عدد التعديلات: {n})', fixedNone: 'لا يوجد ما يُصلح تلقائياً', copied: 'تم النسخ',
       replaced: 'تم الاستبدال', baselineSet: 'صار النص الحالي هو الأصل', restored: 'رجع النص الأصلي',
       noChanges: 'لم يتغيّر شيء بعد. أي تعديل تسوّينه سيظهر هنا باللون الأحمر.',
-      privacy: '🔒 كل شيء يعمل داخل متصفحك، ولا يُرفع أي نص إلى أي خادم.',
+      privacy: '🔒 الفحص كله يعمل داخل متصفحك. فقط «إعادة الصياغة» ترسل النص إلى Google بمفتاحك الخاص.',
       credits: 'قوائم العلامات مأخوذة من صفحتي ويكيبيديا «Signs of AI writing» و «Plagiarism» (رخصة CC BY-SA 4.0).',
       aboutHeading: 'من نحن',
       aboutLede: '«نصّي» أداة مجانية لمساعدة الباحثين والطلبة على كتابة نصوص أصيلة: تكشف علامات كتابة الذكاء الاصطناعي في النصوص الإنكليزية، وتبيّن العبارات المنقولة حرفياً من المصادر.',
@@ -66,6 +81,21 @@
       tabSigns: 'AI-writing signs', tabSources: 'Copied-text check', tabGuide: 'Guide', tabAbout: 'About',
       signsTitle: 'AI-writing signs',
       signsLede: 'Paste English text. Phrases typical of AI writing get highlighted; click any highlighted phrase to pick a replacement.',
+      tabRewrite: 'Paraphrase', rwTitle: 'AI paraphrasing',
+      rwLede: 'Paste Arabic or English text. AI rewrites it with new wording and structure, keeping the meaning, numbers, terms and citations.',
+      keyTitle: 'Gemini key (free)', keyStep1: 'Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.',
+      keyStep2: 'Click Create API key and copy it.', keyStep3: 'Paste it here and click Save.', keySave: 'Save & test', keyRemove: 'Remove key',
+      keyPrivacy: 'The key is stored in your browser only and sent straight to Google when you paraphrase. Nothing reaches us.',
+      keyOk: '✓ Key works', keyNone: 'No key', keyBad: '✗ Key does not work', keyChecking: 'Checking…', keyModel: 'Model: {m}',
+      keyEmpty: 'Paste the key first.', keyRemoved: 'Key removed',
+      rwInput: 'Original text', rwPh: 'Paste the text you want to paraphrase…', rwLevel: 'Strength:', lvLight: 'Light', lvMedium: 'Medium', lvStrong: 'Strong',
+      rwTone: 'Tone:', toneAcademic: 'Academic', toneSimple: 'Simple and clear', rwBtn: '✨ Paraphrase', rwFromSigns: 'Take text from the signs tab',
+      rwOutput: 'Paraphrased text', rwToSigns: 'Check it in the signs tab', rwOutPh: 'The new text will appear here…',
+      rwSim: 'word-for-word similarity to original', rwSigns: 'AI-writing signs in the new text',
+      rwNote: 'Review the new text and make sure the meaning is the same. If the idea comes from a source, still cite it after paraphrasing.',
+      rwNeedKey: 'Add a Gemini key first (steps above).', rwNeedText: 'Paste some text first.', rwWorking: 'Paraphrasing… ({d} of {t})',
+      rwDone: 'Paraphrased', rwError: 'Error: {e}', rwQuota: 'The free limit for this key is used up for now. Wait a minute and try again.',
+      rwBadKey: 'The key is wrong or expired.', rwNet: 'Could not reach Google. Check your connection.',
       cleanAll: '✨ Clean everything', cleanDone: 'Cleaned: {n} edits. {r} signs left for you to review.', cleanDoneAll: 'Cleaned: {n} edits. The text is clean.',
       cleanHint: '"Clean everything" keeps the meaning: each word gets its closest plain equivalent, and only filler that carries no information is removed. Phrases that carry a claim or opinion stay highlighted for you to decide. Every edit shows in red under Changes.',
       yourText: 'Your text', pastePh: 'Paste your English text here…', autoFix: 'Safe auto-fix', undo: 'Undo', sample: 'Try a sample', clear: 'Clear',
@@ -93,7 +123,7 @@
       fixedN: 'Fixed {n} places automatically', fixedNone: 'Nothing to auto-fix', copied: 'Copied',
       replaced: 'Replaced', baselineSet: 'Current text is now the original', restored: 'Original restored',
       noChanges: 'Nothing changed yet. Every edit you make will show here in red.',
-      privacy: '🔒 Everything runs in your browser. No text is uploaded anywhere.',
+      privacy: '🔒 All checks run in your browser. Only "Paraphrase" sends text to Google, with your own key.',
       credits: 'Pattern lists adapted from Wikipedia\'s "Signs of AI writing" and "Plagiarism" pages (CC BY-SA 4.0).',
       aboutHeading: 'About',
       aboutLede: 'Nassi is a free tool that helps researchers and students write original text: it finds AI-writing patterns in English text and shows passages copied word-for-word from sources.',
@@ -136,6 +166,7 @@
     document.title = lang === 'ar' ? 'نصّي | فحص أصالة النص' : 'Nassi | Originality checker';
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     $$('#panel-guide [data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
     $('#lang-btn').textContent = lang === 'ar' ? 'English' : 'العربية';
@@ -146,6 +177,8 @@
     renderDeveloper();
     runSigns();
     runSources();
+    renderKey();
+    renderRewrite();
   }
   $('#lang-btn').addEventListener('click', function () {
     lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); applyLang();
@@ -463,6 +496,96 @@
   draft.addEventListener('input', debounce(runSources, 250));
   $('#n-range').addEventListener('input', runSources);
   $('#add-source-btn').addEventListener('click', function () { addSource(''); var all = $$('.source-box textarea'); all[all.length - 1].focus(); });
+
+
+  // ================================================================== REWRITE (AI)
+  var AI = window.NassiAI;
+  var rwIn = $('#rw-input'), rwOut = $('#rw-output');
+  var keyStatus = '';
+
+  function renderKey(status) {
+    if (status !== undefined) keyStatus = status;
+    var has = !!AI.getKey();
+    $('#key-form').hidden = has;
+    $('#key-saved').hidden = !has;
+    var st = $('#key-state');
+    st.className = 'key-state ' + (keyStatus === 'bad' ? 'bad' : has ? 'ok' : '');
+    st.textContent = keyStatus === 'checking' ? t('keyChecking') : keyStatus === 'bad' ? t('keyBad') : has ? t('keyOk') : t('keyNone');
+    var m = AI.getModel();
+    $('#key-model').textContent = m ? t('keyModel', { m: m.replace(/^models\//, '') }) : '';
+  }
+  $('#key-save').addEventListener('click', function () {
+    var k = $('#key-input').value.trim();
+    if (!k) { toast(t('keyEmpty')); return; }
+    renderKey('checking');
+    AI.testKey(k).then(function () { $('#key-input').value = ''; renderKey('ok'); toast(t('keyOk')); },
+      function (e) { renderKey('bad'); toast(errText(e)); });
+  });
+  $('#key-remove').addEventListener('click', function () { AI.setKey(''); AI.setModel(''); renderKey(''); toast(t('keyRemoved')); });
+
+  function errText(e) {
+    if (!e) return t('rwError', { e: '' });
+    if (e.code === 'NO_KEY') return t('rwNeedKey');
+    if (e.status === 429 || /quota|rate/i.test(e.message)) return t('rwQuota');
+    if (e.status === 400 && /key/i.test(e.message) || e.status === 401 || e.status === 403) return t('rwBadKey');
+    if (e instanceof TypeError) return t('rwNet');
+    return t('rwError', { e: e.message });
+  }
+
+  var rwBase = '';
+  function renderRewrite() {
+    $('#wc-rw').textContent = E.wordCount(rwIn.value) + ' ' + t('wordsUnit');
+    var out = rwOut.value;
+    $('#rw-copy').disabled = !out; $('#rw-to-signs').disabled = !out;
+    var box = $('#rw-result');
+    if (!out || !rwBase) { box.hidden = true; return; }
+    box.hidden = false;
+    var sim = E.overlap(out, [rwBase], 5);
+    $('#rw-sim').textContent = Math.round(sim.percent) + '%';
+    $('#rw-sim').style.color = sim.percent < 15 ? 'var(--green)' : sim.percent < 35 ? 'var(--glaze)' : 'var(--red)';
+    var d = E.diff(rwBase, out);
+    var ow = E.wordCount(rwBase);
+    $('#rw-changed').textContent = Math.max(d.removed, d.added);
+    $('#rw-pct').textContent = (ow ? Math.min(100, Math.round(d.removed / ow * 100)) : 0) + '%';
+    $('#rw-signs').textContent = E.analyze(out).length;
+    $('#rw-diff').innerHTML = d.ops.map(function (o) {
+      if (o.type === 'eq') return esc(o.text);
+      if (o.type === 'del') return '<del class="rm">' + esc(o.text) + '</del>';
+      return '<ins class="add">' + esc(o.text) + '</ins>';
+    }).join('');
+  }
+  rwIn.addEventListener('input', debounce(renderRewrite, 200));
+
+  $('#rw-btn').addEventListener('click', function () {
+    var text = rwIn.value;
+    if (!text.trim()) { toast(t('rwNeedText')); return; }
+    if (!AI.getKey()) { toast(t('rwNeedKey')); $('#key-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#key-input').focus(); return; }
+    var btn = $('#rw-btn');
+    var level = ($('input[name="rw-level"]:checked') || {}).value || 'medium';
+    var tone = ($('input[name="rw-tone"]:checked') || {}).value || 'academic';
+    btn.disabled = true; btn.classList.add('loading');
+    $('#rw-progress').textContent = t('rwWorking', { d: 0, t: AI.chunks(text, 900).length });
+    AI.paraphrase(text, { level: level, tone: tone, onProgress: function (d, n) { $('#rw-progress').textContent = t('rwWorking', { d: d, t: n }); } })
+      .then(function (out) {
+        rwBase = text; rwOut.value = out; renderRewrite(); renderKey('ok');
+        $('#rw-progress').textContent = ''; toast(t('rwDone'));
+        $('#rw-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, function (e) {
+        $('#rw-progress').textContent = errText(e); toast(errText(e));
+        if (e && (e.status === 401 || e.status === 403 || (e.status === 400 && /key/i.test(e.message)))) renderKey('bad');
+      })
+      .then(function () { btn.disabled = false; btn.classList.remove('loading'); });
+  });
+  $('#rw-from-signs').addEventListener('click', function () { rwIn.value = input.value; renderRewrite(); rwIn.focus(); });
+  $('#rw-to-signs').addEventListener('click', function () {
+    state.undo = []; state.ignored.clear(); state.original = rwOut.value; input.value = rwOut.value; runSigns(); showTab('signs');
+  });
+  $('#rw-copy').addEventListener('click', function () {
+    var v = rwOut.value;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { toast(t('copied')); }, function () {
+      rwOut.select(); try { document.execCommand('copy'); toast(t('copied')); } catch (e) { /* ignore */ }
+    });
+  });
 
   // ================================================================== ABOUT
   function renderDeveloper() {

@@ -250,3 +250,19 @@ mark.flash { animation: flash 1.2s ease; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- rewrite tab ---------- */
+.key-box { margin-bottom: 16px; }
+.key-state { font-size: var(--step--1); font-weight: 600; }
+.key-state.ok { color: var(--green); }
+.key-state.bad { color: var(--red); }
+.key-steps { margin: 0 0 10px; padding-inline-start: 22px; font-size: var(--step--1); }
+.key-steps li { margin: 3px 0; }
+.key-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.key-row input { flex: 1; min-width: 220px; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 8px 12px; background: var(--paper); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font-size: var(--step--1); }
+.options label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.options input { accent-color: var(--lapis); }
+.opt-label { color: var(--ink-soft); font-weight: 600; }
+#rw-output { background: var(--surface); }
+.btn.loading { opacity: .7; cursor: progress; }

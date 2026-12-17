@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f5e46">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css?v=20261217b">
-<link rel="stylesheet" href="styles.css?v=20261217j">
+<link rel="stylesheet" href="styles.css?v=20261217l">
 </head>
 <body>
 <header class="masthead">
@@ -22,6 +22,7 @@
     </div>
     <nav class="tabs" role="tablist" data-i18n-aria="sections" aria-label="الأقسام">
       <button class="tab" role="tab" id="tab-signs" aria-controls="panel-signs" data-tab="signs" data-i18n="tabSigns">علامات الذكاء الاصطناعي</button>
+      <button class="tab" role="tab" id="tab-rewrite" aria-controls="panel-rewrite" data-tab="rewrite" data-i18n="tabRewrite">إعادة الصياغة</button>
       <button class="tab" role="tab" id="tab-sources" aria-controls="panel-sources" data-tab="sources" data-i18n="tabSources">فحص النسخ</button>
       <button class="tab" role="tab" id="tab-guide" aria-controls="panel-guide" data-tab="guide" data-i18n="tabGuide">إرشادات</button>
       <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" data-tab="about" data-i18n="tabAbout">من نحن</button>
@@ -97,6 +98,83 @@
     <div class="box">
       <h3 data-i18n="issueList">العلامات واحدة واحدة</h3>
       <ol id="signs-list" class="issues"></ol>
+    </div>
+  </section>
+
+  <!-- ================= إعادة الصياغة ================= -->
+  <section class="panel" id="panel-rewrite" role="tabpanel" aria-labelledby="tab-rewrite" hidden>
+    <h2 data-i18n="rwTitle">إعادة الصياغة بالذكاء الاصطناعي</h2>
+    <p class="lede" data-i18n="rwLede">الصقي نصك بالعربية أو الإنكليزية، فيعيد الذكاء الاصطناعي صياغته بكلمات وتراكيب جديدة مع الحفاظ على المعنى والأرقام والمصطلحات والمصادر.</p>
+
+    <div class="box key-box" id="key-box">
+      <div class="box-head">
+        <h3 data-i18n="keyTitle">مفتاح Gemini (مجاني)</h3>
+        <span class="key-state" id="key-state"></span>
+      </div>
+      <div id="key-form">
+        <ol class="key-steps">
+          <li data-i18n-html="keyStep1">افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّلي دخول بحساب Google.</li>
+          <li data-i18n="keyStep2">اضغطي Create API key وانسخي المفتاح.</li>
+          <li data-i18n="keyStep3">الصقيه هنا واضغطي حفظ.</li>
+        </ol>
+        <div class="key-row">
+          <input type="password" id="key-input" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          <button id="key-save" class="btn" type="button" data-i18n="keySave">حفظ وتجربة</button>
+        </div>
+        <p class="hint" data-i18n="keyPrivacy">المفتاح يُحفظ في متصفحك فقط، ويُرسل مباشرة إلى Google عند إعادة الصياغة. لا يصل إلينا أي شيء.</p>
+      </div>
+      <div id="key-saved" hidden>
+        <p class="meta" id="key-model"></p>
+        <button id="key-remove" class="btn-quiet small" type="button" data-i18n="keyRemove">حذف المفتاح</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="rwInput">النص الأصلي</h3>
+          <span class="meta" id="wc-rw"></span>
+        </div>
+        <textarea id="rw-input" dir="auto" data-i18n-ph="rwPh" placeholder="الصقي النص الذي تريدين إعادة صياغته…"></textarea>
+        <div class="options">
+          <span class="opt-label" data-i18n="rwLevel">قوة التغيير:</span>
+          <label><input type="radio" name="rw-level" value="light"> <span data-i18n="lvLight">خفيفة</span></label>
+          <label><input type="radio" name="rw-level" value="medium" checked> <span data-i18n="lvMedium">متوسطة</span></label>
+          <label><input type="radio" name="rw-level" value="strong"> <span data-i18n="lvStrong">قوية</span></label>
+        </div>
+        <div class="options">
+          <span class="opt-label" data-i18n="rwTone">الأسلوب:</span>
+          <label><input type="radio" name="rw-tone" value="academic" checked> <span data-i18n="toneAcademic">أكاديمي</span></label>
+          <label><input type="radio" name="rw-tone" value="simple"> <span data-i18n="toneSimple">بسيط وواضح</span></label>
+        </div>
+        <div class="actions">
+          <button id="rw-btn" class="btn btn-gold" type="button" data-i18n="rwBtn">✨ أعيدي الصياغة</button>
+          <button id="rw-from-signs" class="btn-quiet" type="button" data-i18n="rwFromSigns">جلب النص من تبويب العلامات</button>
+        </div>
+        <p class="meta" id="rw-progress"></p>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3 data-i18n="rwOutput">النص بعد إعادة الصياغة</h3>
+          <div class="actions tight">
+            <button id="rw-copy" class="btn-quiet small" type="button" data-i18n="copy" disabled>نسخ النص</button>
+            <button id="rw-to-signs" class="btn-quiet small" type="button" data-i18n="rwToSigns" disabled>فحصه بتبويب العلامات</button>
+          </div>
+        </div>
+        <textarea id="rw-output" dir="auto" readonly data-i18n-ph="rwOutPh" placeholder="سيظهر النص الجديد هنا…"></textarea>
+      </div>
+    </div>
+
+    <div class="box" id="rw-result" hidden>
+      <div class="stats">
+        <div class="stat"><b id="rw-sim">0%</b><span data-i18n="rwSim">تشابه حرفي مع الأصل</span></div>
+        <div class="stat"><b id="rw-changed">0</b><span data-i18n="stChanged">كلمة تغيّرت</span></div>
+        <div class="stat"><b id="rw-pct">0%</b><span data-i18n="stPct">من النص تغيّر</span></div>
+        <div class="stat"><b id="rw-signs">0</b><span data-i18n="rwSigns">علامة ذكاء اصطناعي في النص الجديد</span></div>
+      </div>
+      <div class="preview diff" id="rw-diff" dir="auto"></div>
+      <p class="note" data-i18n="rwNote">راجعي النص الجديد وتأكدي أن المعنى نفسه. وإذا كانت الفكرة من مصدر، اذكري المصدر حتى بعد إعادة الصياغة.</p>
     </div>
   </section>
 
@@ -191,7 +269,7 @@
 </main>
 
 <footer class="site-footer">
-  <p data-i18n="privacy">🔒 كل شيء يعمل داخل متصفحك، ولا يُرفع أي نص إلى أي خادم.</p>
+  <p data-i18n="privacy">🔒 الفحص كله يعمل داخل متصفحك. فقط «إعادة الصياغة» ترسل النص إلى Google بمفتاحك الخاص.</p>
   <p data-i18n="credits">قوائم العلامات مأخوذة من صفحتي ويكيبيديا «Signs of AI writing» و «Plagiarism» (رخصة CC BY-SA 4.0).</p>
 </footer>
 
@@ -211,8 +289,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="developer.js?v=20261217a"></script>
-<script src="words.js?v=20261217j"></script>
-<script src="engine.js?v=20261217j"></script>
-<script src="app.js?v=20261217j"></script>
+<script src="words.js?v=20261217l"></script>
+<script src="engine.js?v=20261217l"></script>
+<script src="ai.js?v=20261217l"></script>
+<script src="app.js?v=20261217l"></script>
 </body>
 </html>
